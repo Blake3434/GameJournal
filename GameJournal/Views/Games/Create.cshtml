@@ -1,0 +1,66 @@
+﻿@model GameJournal.Models.Game
+
+@{
+    ViewData["Title"] = "Add a Game";
+}
+
+<h1>Add a Game</h1>
+
+<form asp-action="Create" method="post">
+
+    <div class="mb-3">
+        <label asp-for="Title" class="form-label"></label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Genre" class="form-label"></label>
+        <select asp-for="Genre" class="form-select">
+            <option value="">-- Choose a genre --</option>
+            <option>Adventure</option>
+            <option>Shooter</option>
+            <option>RPG</option>
+            <option>Sandbox</option>
+            <option>Sports</option>
+            <option>Puzzle</option>
+        </select>
+        <span asp-validation-for="Genre" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Platform" class="form-label"></label>
+        <input asp-for="Platform" class="form-control" />
+        <span asp-validation-for="Platform" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Rating" class="form-label">Rating (1-10)</label>
+        <input asp-for="Rating" class="form-control" />
+        <span asp-validation-for="Rating" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="HoursPlayed" class="form-label">Hours Played</label>
+        <input asp-for="HoursPlayed" class="form-control" />
+        <span asp-validation-for="HoursPlayed" class="text-danger"></span>
+    </div>
+
+    <div class="form-check mb-3">
+        <input asp-for="Completed" class="form-check-input" />
+        <label asp-for="Completed" class="form-check-label">I completed this game</label>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Review" class="form-label"></label>
+        <textarea asp-for="Review" class="form-control" rows="4"></textarea>
+        <span asp-validation-for="Review" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">Save Game</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

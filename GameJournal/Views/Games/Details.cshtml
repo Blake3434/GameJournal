@@ -1,0 +1,33 @@
+﻿@model GameJournal.Models.Game
+
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<h1>@Model.Title</h1>
+
+<p>
+    <span class="badge bg-secondary">@Model.Genre</span>
+    <span class="badge bg-info text-dark">@Model.Platform</span>
+</p>
+
+<ul class="list-group mb-3">
+    <li class="list-group-item"><strong>Rating:</strong> ⭐ @Model.Rating / 10</li>
+    <li class="list-group-item"><strong>Hours Played:</strong> @Model.HoursPlayed</li>
+    <li class="list-group-item">
+        <strong>Completed:</strong>
+        @if (Model.Completed)
+        {
+            <span>Yes ✅</span>
+        }
+        else
+        {
+            <span>Not yet</span>
+        }
+    </li>
+</ul>
+
+<h4>My Review</h4>
+<p>@Model.Review</p>
+
+<a asp-action="Index" class="btn btn-secondary">← Back to My Games</a>
